@@ -1,0 +1,21 @@
+.endpoint-block {
+  border: 1px solid #ddd;
+  padding: 1em;
+  margin-bottom: 2em;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+.endpoint-block h3 {
+  margin-top: 0;
+}
+.endpoint-block p {
+  margin: 0.2em 0;
+}
+.endpoint-block ul {
+  padding-left: 1.5em;
+  margin-top: 0.4em;
+  margin-bottom: 1em;
+}
+.endpoint-block li {
+  margin-bottom: 0.3em;
+}

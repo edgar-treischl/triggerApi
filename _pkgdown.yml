@@ -1,0 +1,23 @@
+url: https://gitlab.lrz.de/edgar-treischl/trigger/
+destination: "public"
+template:
+  css: extra.css
+  bootstrap: 5
+navbar:
+  structure:
+    right: [gitlab, search]
+  components:
+    gitlab:
+      icon: fa-gitlab
+      href: https://gitlab.lrz.de/edgar-treischl/trigger
+      aria-label: Gitlab
+
+home:
+  title: trigger
+  description: "Documentation for the trigger package"
+  links: []
+
+authors:
+  Edgar Treischl:
+    href: https://www.edgar-treischl.de/
+

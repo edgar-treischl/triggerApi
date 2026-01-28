@@ -1,0 +1,13 @@
+^renv$
+^renv\.lock$
+^trigger\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^_pkgdown\.yml$
+^public$
+^pkgdown$
+^.gitlab-ci\.yml$
+^config\.yml$
+^my_mail_creds$
+^Dockerfile$
+^sh$

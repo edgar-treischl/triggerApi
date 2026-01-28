@@ -1,0 +1,9 @@
+.git/
+.gitlab
+.Rproj.user
+*.Rhistory
+*.RData
+.Rcheck
+pkgdown/
+public/
+tests/

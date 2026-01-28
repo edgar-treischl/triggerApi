@@ -1,0 +1,104 @@
+---
+title: "trigger"
+output: 
+  rmarkdown::html_vignette:
+    css: style.css
+vignette: >
+  %\VignetteIndexEntry{trigger}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+api_doc <- trigger::create_ApiDoc()
+api_doc
+
+
+
+```
+
+This vignette provides an overview of the API endpoints available in the `trigger` package. Furthermore, it gives more details what the `trigger` package contains, how to deploy the API via Docker, and how to run it locally for testing purposes.
+
+
+## `r api_doc$title`
+
+- **Description**: `r api_doc$description`
+- **Version**: `r api_doc$version`
+
+
+
+## Endpoints
+
+```{r echo=FALSE, results='asis'}
+trigger::create_ApiDocHTML(data = api_doc)
+```
+
+
+
+
+## 📦 The `trigger` package:
+
+- Catches user informartion from the GitLab API.
+- Provides a RESTful API using `plumber`.
+- Registers API routes via an `api.R` file.
+- Runs validation pipelines as background jobs.
+- Builds a Docker image for deployment.
+
+
+
+## Install via Docker 
+
+
+
+The `trigger` API is distributed as a Docker image, built automatically via CI/CD from this repository. A `Dockerfile` is provided to define the build process. To use the API, pull the image from the GitLab container registry and run the the API via the container. The image is fully self-contained and includes:
+
+- The `trigger` package (with the Plumber API)
+- Required dependencies: such as `plumber`
+- CI/CD pulls the latest version of `sp3ctr` and `octopussy` and installs them as well.
+
+
+
+## Run Locally
+
+For local development or testing, you can run the `trigger` API directly from R. The API is defined in a Plumber router script located in `inst/api/plumber.R`. The example below shows how to start the API server on port `8000`. The same file is also saved in the trigger package.
+
+```{r, eval=FALSE}
+# Run the trigger API
+library(trigger)
+pr <- plumber::plumb(system.file("api", "plumber.R", package = "trigger"))
+
+# Disable debug mode (optional)
+plumber::pr_set_debug(pr, debug = FALSE)
+
+# Start the API
+pr$run(host = "0.0.0.0", port = 8000)
+```
+
+Once running, the API will be available at:
+
+```
+http://localhost:8000
+```
+
+Plumber also provides interactive Swagger documentation at:
+
+```
+http://localhost:8000/__swagger__/
+```
+
+You can use this UI to explore available endpoints, inspect request/response formats, and run test calls directly in your browser.
+
+
+
+
+
+
+
+
+
+

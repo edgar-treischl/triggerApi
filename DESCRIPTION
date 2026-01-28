@@ -1,0 +1,40 @@
+Package: trigger
+Title: Trigger API
+Version: 0.0.0.9
+Authors@R: 
+    person("Edgar", "Treischl", , "Edgar.Treischl@isb.bayern.de", role = c("aut", "cre"))
+Description: Create the Trigger API.
+License: file LICENSE
+URL: https://gitlab.lrz.de/edgar-treischl/trigger
+BugReports: https://gitlab.lrz.de/edgar-treischl/trigger/-/issues
+Encoding: UTF-8
+Repository: gitlab
+GitLabID: 214888
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Imports: 
+    blastula,
+    callr,
+    cli,
+    config,
+    DBI,
+    digest,
+    dplyr,
+    ggplot2,
+    glue,
+    here,
+    httr,
+    jsonlite,
+    palmerpenguins,
+    plumber,
+    pointblank,
+    purrr,
+    RPostgres,
+    uuid,
+    yaml

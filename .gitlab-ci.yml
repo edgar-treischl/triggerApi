@@ -1,0 +1,37 @@
+stages:
+  - build
+  - docs
+
+# ---------------------
+# 1. Docker Build Job
+# ---------------------
+build-and-push:
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
+  stage: build
+  script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - docker build --build-arg GITLAB_PAT=$GITLAB_PAT -t $CI_REGISTRY_IMAGE:latest .
+    - docker push $CI_REGISTRY_IMAGE:latest
+  rules:
+    - if: '$CI_COMMIT_MESSAGE =~ /dockerbuild/'
+
+# ---------------------
+# 2. Pkgdown Docs Job
+# ---------------------
+pages:
+  image: gitlab.lrz.de:5005/edgar-treischl/configr/r-dev:latest
+  stage: docs
+  before_script:
+    - R -e "remotes::install_deps(dependencies = TRUE)"
+  script:
+    - R -e "pkgdown::build_site()"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
