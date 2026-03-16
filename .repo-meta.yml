@@ -1,0 +1,16 @@
+name: triggerApi
+description: triggerApi
+dev_path: archiv
+role: project
+status: archiv
+tags:
+  - apps
+language: R
+setup:
+  - Rscript app.R
+env: []
+services: []
+depends_on: []
+workspace: []
+update_strategy: []
+priority: []
